@@ -1,0 +1,6 @@
+{
+  "name": "Two Strangers Live",
+  "description": "Instant anonymous 1-on-1 stranger text chat and live WebRTC video calling with bilingual English and Bangla support, zero signup, and ephemeral sessions.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

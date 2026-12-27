@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --canvas: #f2f8f5;
+    --dot: rgba(0, 106, 78, 0.14);
+    --surface: #ffffff;
+    --surface-subtle: #f5f9f7;
+    --border-hairline: rgba(15, 42, 34, 0.09);
+    --text-primary: #0d261f;
+    --text-secondary: #486158;
+    --accent: #006a4e;
+    --accent-hover: #00563f;
+    --accent-red: #d93848;
+  }
+
+  .dark {
+    --canvas: #0b1411;
+    --dot: rgba(52, 211, 153, 0.11);
+    --surface: #111f1b;
+    --surface-subtle: #162823;
+    --border-hairline: rgba(209, 250, 229, 0.1);
+    --text-primary: #eef7f3;
+    --text-secondary: #9ab3a9;
+    --accent: #10966e;
+    --accent-hover: #0c7e5c;
+    --accent-red: #e54d5e;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+    background-color: var(--canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--canvas);
+    background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  .font-bangla {
+    font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth animated dashed arcs on the world map */
+@keyframes arc-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-arc-flow {
+  animation: arc-flow 1.8s linear infinite;
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.animate-gentle-float-delayed {
+  animation: gentle-float 6.2s ease-in-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-arc-flow,
+  .animate-gentle-float,
+  .animate-gentle-float-delayed {
+    animation: none;
+  }
+}
+
+/* Thin subtle scrollbars for chat stream */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 42, 34, 0.16);
+  border-radius: 999px;
+}
+.dark .chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(209, 250, 229, 0.18);
+}
+
+/* Mirror local self-camera preview */
+.video-mirror {
+  transform: scaleX(-1);
+}
